@@ -13,7 +13,8 @@ export default function Hud({
   progressVar,
   caps = false,
 }: {
-  label: string;
+  /** small line above the title; leave out for none */
+  label?: string;
   items: Item[];
   active: number;
   tone?: "dark" | "light";
@@ -36,10 +37,12 @@ export default function Hud({
       </ol>
 
       <div className="hud__copy">
-        <p className="hud__label">
-          <i aria-hidden />
-          {label}
-        </p>
+        {label && (
+          <p className="hud__label">
+            <i aria-hidden />
+            {label}
+          </p>
+        )}
         <div className="hud__stack">
           {items.map((it, i) => (
             <div key={i} className={`hud__item${state(i)}`} aria-hidden={i !== active}>

@@ -171,7 +171,7 @@ export default function Reel() {
         </p>
 
         <div className="reel__hud reel__hud--story">
-          <Hud label={structure.marquee} items={SCENES} active={scene} tone="dark" progressVar="--ps" />
+          <Hud items={SCENES} active={scene} tone="dark" progressVar="--ps" />
         </div>
 
         <div ref={structLayer} className="reel__struct">
