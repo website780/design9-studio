@@ -121,6 +121,16 @@ dd {
 .ln > span {
   display: block;
 }
+/* the masks the words, lines and letters rise out of (SplitText: .sw-mask, .sl-mask, .sc-mask) are
+   cut to tight line heights; each reaches a little above, below and beside its text (padding,
+   cancelled by an equal negative margin so nothing moves), so tall letters, descenders (g, p, y)
+   and overhangs (f, j) are never clipped */
+.sw-mask,
+.sl-mask,
+.sc-mask {
+  padding: 0.14em 0.08em 0.3em;
+  margin: -0.14em -0.08em -0.3em;
+}
 
 .statement {
   font-size: clamp(2.1rem, 5.1vw, 5.7rem);
@@ -722,7 +732,9 @@ dd {
 .ab__statement {
   font-size: clamp(2.1rem, 5.2vw, 5.8rem);
   font-weight: 400;
-  line-height: 0.8;
+  /* a g's tail (~0.19em) and the next line's tall letters (~0.7em) need a pitch of about 0.9em
+     to clear each other; 0.94 leaves a small, even gap */
+  line-height: 0.94;
   letter-spacing: -0.045em;
 }
 .ab__slot {
@@ -736,8 +748,11 @@ dd {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
-  padding: 0.1em 0 0.2em;
-  margin: -1em 0.25em -0.1em 0;
+  /* each word's mask reaches 0.3em under its line (a "g" drops ~0.19em below the baseline, which
+     sits at the very bottom of a 0.8 line) and a little to each side; the margins cancel the
+     extra padding, so the lines keep their spacing */
+  padding: 0.1em 0.06em 0.3em;
+  margin: -1em 0.19em -0.2em -0.06em;
 }
 .ab__w {
   display: inline-block;
@@ -835,7 +850,7 @@ dd {
   left: 0;
   right: 0;
   top: 50%;
-  overflow: hidden;
+  overflow: clip visible; /* cut at the sides only, so descenders show */
   white-space: nowrap;
   translate: 0 -50%;
 }
@@ -2751,19 +2766,6 @@ html.is-seen .loader {
   font-weight: 400;
   line-height: 0.84;
   letter-spacing: -0.065em;
-}
-/* every line reveal: the mask reaches a little above and below its line (padding, cancelled by a
-   negative margin so nothing moves), so tall and descending letters are never cut */
-[data-reveal="lines"] > div {
-  padding: 0.06em 0 0.2em;
-  margin: -0.06em 0 -0.2em;
-}
-/* the letters rise out of masks cut to that tight line: let each mask reach a little above and
-   below the line (padding) without moving anything (matching negative margin), so round letters
-   and descenders are never clipped */
-.ph__title div {
-  padding: 0.1em 0 0.24em;
-  margin: -0.1em 0 -0.24em;
 }
 .ph__row {
   display: grid;

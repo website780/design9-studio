@@ -35,6 +35,7 @@ export default function PageHero({
       SplitText.create(".ph__title", {
         type: "chars",
         mask: "chars",
+        charsClass: "sc",
         autoSplit: true,
         onSplit: (self) => gsap.from(self.chars, { yPercent: 115, duration: 1.4, ease: "expo.out", stagger: 0.03, delay }),
       });

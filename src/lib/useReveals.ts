@@ -21,6 +21,7 @@ export function useReveals(ready: boolean, page = "") {
         SplitText.create(host, {
           type: "words",
           mask: "words",
+          wordsClass: "sw", // its mask is .sw-mask (see globals.css: room for descenders)
           autoSplit: true,
           onSplit(self) {
             const tl = gsap.timeline({ scrollTrigger: { trigger: host, start: "top 85%", once: true } });
@@ -43,6 +44,7 @@ export function useReveals(ready: boolean, page = "") {
         SplitText.create(el, {
           type: "lines",
           mask: "lines",
+          linesClass: "sl",
           autoSplit: true,
           onSplit: (self) =>
             gsap.from(self.lines, {

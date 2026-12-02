@@ -45,6 +45,7 @@ export default function WhyUs() {
       SplitText.create(head, {
         type: "words,chars",
         mask: "chars",
+        charsClass: "sc",
         autoSplit: true,
         onSplit: (self) =>
           gsap.from(self.chars, {
