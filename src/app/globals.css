@@ -572,8 +572,23 @@ dd {
     font-size: 5.64rem;
   }
   .hero__links a,
-  .hero__meta,
   .hero__note {
+    font-size: 18px;
+  }
+}
+/* the four facts share one line: smaller until the screen is wide enough for them to breathe */
+@media (min-width: 900px) {
+  .hero__meta {
+    font-size: 14px;
+  }
+}
+@media (min-width: 1280px) {
+  .hero__meta {
+    font-size: 16px;
+  }
+}
+@media (min-width: 1440px) {
+  .hero__meta {
     font-size: 18px;
   }
 }
@@ -2410,11 +2425,13 @@ dd {
   .hero__meta {
     top: auto;
     bottom: 22%;
-    flex-wrap: wrap;
-    gap: 10px 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+    letter-spacing: 0.14em;
   }
-  .hero__meta li:nth-child(3) {
-    display: none;
+  .hero__meta li:nth-child(even) {
+    text-align: right;
   }
   .hero__note {
     font-size: 14px;
@@ -2520,8 +2537,8 @@ dd {
     padding-left: 12px;
   }
   .about__stats .label {
-    font-size: 9px;
-    letter-spacing: 0.14em;
+    font-size: 10px;
+    letter-spacing: 0.12em;
   }
   .works__intro {
     padding-top: 22px;
@@ -2567,11 +2584,22 @@ dd {
     display: none;
   }
 
+  /* the heading sits in a frame that hugs it (not a whole screen), so it starts a short, even
+     distance below the last services card; the photo card follows ~56px under the words
+     (gap = margin + 24svh card offset + bottom padding) */
   .why-intro {
     height: 120svh;
   }
+  .why-intro__copy {
+    height: auto;
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
   .rm {
-    margin-top: -50svh;
+    margin-top: calc(-44px - 24svh);
+  }
+  .voices__main {
+    min-height: 0;
   }
   .rm-texts {
     left: 6%;
@@ -2607,9 +2635,7 @@ dd {
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
-  .voices__main {
-    min-height: 24rem;
-  }
+
 
   .cta__in {
     grid-template-columns: minmax(0, 1fr);
@@ -2629,6 +2655,25 @@ dd {
   }
   .foot__top .label {
     display: none;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .why-intro__copy {
+    padding-top: 140px;
+    padding-bottom: 140px;
+  }
+  .rm {
+    margin-top: calc(-68px - 24svh);
+  }
+  .svc-text {
+    height: calc((100svh - var(--hdr) - 4px - var(--pad) - var(--gap)) * 0.38);
+  }
+  .svc-photo {
+    height: calc((100svh - var(--hdr) - 4px - var(--pad) - var(--gap)) * 0.62);
+  }
+  .voice blockquote {
+    font-size: 1.6rem;
   }
 }
 

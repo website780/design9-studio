@@ -111,7 +111,13 @@ export default function Reel() {
         0
       )
         // the photo starts as a miniature of the whole frame and grows with the card
-        .fromTo(".reel__gl", { scale: () => small().height / window.innerHeight }, { scale: 1, duration: GROW, ease: "power2.in" }, 0)
+        // (scaled to cover the card, so a narrow screen shows no dark bands beside the photo)
+        .fromTo(
+          ".reel__gl",
+          { scale: () => Math.max(small().width / window.innerWidth, small().height / window.innerHeight) },
+          { scale: 1, duration: GROW, ease: "power2.in" },
+          0
+        )
         .fromTo(".reel__marquee", { opacity: 1 }, { opacity: 0, duration: GROW * 0.6 }, GROW * 0.4)
         .fromTo(".reel__prompt", { opacity: 1 }, { opacity: 0, duration: GROW * 0.3 }, 0)
         .fromTo(".reel__track", { xPercent: 0 }, { xPercent: -30, duration: 1 }, 0);

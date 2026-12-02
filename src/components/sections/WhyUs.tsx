@@ -60,6 +60,7 @@ export default function WhyUs() {
       const imgs = boxes.map((b) => b.querySelector<HTMLElement>(".rm-img")!);
       const texts = gsap.utils.toArray<HTMLElement>(".rm-text", st).map((t) => t.querySelectorAll(".rm-piece"));
       const heroPieces = st.querySelectorAll(".rm-hero .rm-piece");
+      const heroWrap = st.querySelector(".rm-hero");
       const label = st.querySelector(".rm-label");
       const counter = st.querySelector(".rm-count-col");
 
@@ -124,6 +125,8 @@ export default function WhyUs() {
             ease: i === -1 ? "expo.out" : "power3.in",
             overwrite: true,
           });
+        // the hero line's soft shadow would otherwise linger as faint bars under the reasons
+        gsap.to(heroWrap, { autoAlpha: i === -1 ? 1 : 0, duration: i === -1 ? d * 0.3 : d * 0.5, delay: i === -1 ? 0 : d * 0.3, overwrite: true });
         gsap.to(label, { autoAlpha: i >= 0 ? 1 : 0, duration: d * 0.6, overwrite: true });
         gsap.to(counter, { yPercent: (-100 * Math.max(i, 0)) / N, duration: d * 0.9, ease: "expo.inOut", overwrite: true });
         st.dataset.header = i === -1 ? "dark" : "light"; // white type only over the full-screen photo
