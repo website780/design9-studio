@@ -16,7 +16,8 @@ const [lead, rest] = [projects.title.split(" ").slice(0, 2).join(" "), projects.
  */
 export default function Projects({ mode = "home" }: { mode?: "home" | "page" }) {
   const page = mode === "page";
-  const STEP = page ? 12 : 9;
+  // the projects page shows 24 at a time (eight rows of three), the home page nine
+  const STEP = page ? 24 : 9;
   const ref = useRef<HTMLElement>(null);
   const [space, setSpace] = useState("All");
   const [shown, setShown] = useState(STEP);

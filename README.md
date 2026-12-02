@@ -47,7 +47,7 @@ pages, the page fades and lifts away and the next one rises in; the header stays
 | Home | `/` | The sections above (Our Story moved to About) |
 | About Us | `/about` | Our Story, compact (statement with a photo in its line, the story in three short columns, a small row of figures) → a pinned strip of project photos sliding sideways → founder on a dark split card → the name "Design 9" → the nine elements as a grid (the ninth, commitment, in tan) → call. The process steps and FAQs are commented out in `src/app/about/page.tsx` (components kept: `page/Steps.tsx`, `page/Faq.tsx`) |
 | Services | `/services` | Every service in full; a held frame on the left wipes to each service's photograph and rolls its number as you read → testimonials → call |
-| Projects | `/projects` | All 40 projects, filtered by space (Living, Bedrooms, Kitchen & Dining, Bath & Vanity, Workspaces), lightbox, load more → call |
+| Projects | `/projects` | All 40 projects, 24 at a time with load more, filtered by space (Living, Bedrooms, Kitchen & Dining, Bath & Vanity, Workspaces), lightbox → call |
 | Testimonials | `/testimonials` | All eight quotes, numbered, each under a hairline → call |
 | Contact Us | `/contact` | The enquiry form beside the studio's details → a Google map of the studio (embedded, toned to the site's colours; with a mouse it takes the wheel only after a click) with the address, call, mail, social links and directions on a dark card over its corner |
 
