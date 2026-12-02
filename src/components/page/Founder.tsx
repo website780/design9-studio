@@ -1,4 +1,5 @@
-import { about, elements, founder, photos, story } from "@/lib/content";
+import { about, founder, photos, story } from "@/lib/content";
+import NineGrid from "./NineGrid";
 
 /**
  * The founder on a dark card beside the portrait; then the story of the name on a white card
@@ -50,14 +51,7 @@ export default function Founder() {
             {about.body[0]}
           </p>
         </div>
-        <ol className="nine__grid">
-          {elements.map((e, i) => (
-            <li key={e} className={`nine__cell${i === elements.length - 1 ? " is-key" : ""}`} data-reveal="fade">
-              <span className="label">{String(i + 1).padStart(2, "0")}</span>
-              <b>{e}</b>
-            </li>
-          ))}
-        </ol>
+        <NineGrid />
       </div>
     </section>
   );
