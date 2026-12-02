@@ -322,6 +322,9 @@ export const founder = {
 export const testimonials = {
   eyebrow: "Testimonials",
   title: "Amazing feedback from our valued clients",
+  // the testimonials page intro (written in the studio's own words: "each project is a dialogue")
+  intro:
+    "Amazing feedback from our valued clients. Every project is a dialogue — between you and design that lasts. Here, in their own words, the people we have designed homes and offices for share what working with Design 9 Studio was like.",
   items: [
     {
       name: "Parul Mehta",

@@ -6,7 +6,7 @@ import { shot, testimonials } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Testimonials",
-  description: testimonials.title,
+  description: testimonials.intro,
 };
 
 export default function TestimonialsPage() {
@@ -16,7 +16,7 @@ export default function TestimonialsPage() {
       <PageHero
         label="Testimonials"
         title="Testimonials"
-        intro={`${testimonials.title}.`}
+        intro={testimonials.intro}
         image={cover.src}
         caption={`${cover.title} · ${cover.tag}`}
       />

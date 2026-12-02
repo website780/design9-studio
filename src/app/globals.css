@@ -2778,6 +2778,7 @@ html.is-seen .loader {
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.42;
   letter-spacing: -0.01em;
+  text-wrap: pretty; /* no single word left alone on the last line */
 }
 .ph__media {
   position: relative;
